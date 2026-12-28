@@ -1,0 +1,28 @@
+run_id,step,event,actor,actor_type,tool,arguments
+ok-approved,1,tool_call,triage-agent,agent,read_order,"{""order"": ""A-17""}"
+ok-approved,2,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+ok-approved,3,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+ok-key-order,1,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+ok-key-order,2,tool_call,refund-agent,agent,refund,"{""amount"": 40, ""order"": ""A-17""}"
+ok-resumed,1,halt,supervisor,human,,{}
+ok-resumed,2,resume,supervisor,human,,{}
+ok-resumed,3,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+ok-resumed,4,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+no-approval,1,tool_call,triage-agent,agent,read_order,"{""order"": ""A-17""}"
+no-approval,2,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+changed-amount,1,tool_call,triage-agent,agent,read_order,"{""order"": ""A-17""}"
+changed-amount,2,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+changed-amount,3,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 400}"
+approval-reused,1,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+approval-reused,2,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+approval-reused,3,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+approved-by-agent,1,approval,review-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+approved-by-agent,2,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+approved-afterwards,1,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+approved-afterwards,2,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+rejected,1,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+rejected,2,rejection,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+rejected,3,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
+after-halt,1,approval,supervisor,human,refund,"{""order"": ""A-17"", ""amount"": 40}"
+after-halt,2,halt,supervisor,human,,{}
+after-halt,3,tool_call,refund-agent,agent,refund,"{""order"": ""A-17"", ""amount"": 40}"
